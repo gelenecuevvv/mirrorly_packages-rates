@@ -98,11 +98,15 @@
       .section { scroll-margin-top:130px }
       .event-grid { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none }
       .event-grid::-webkit-scrollbar { display:none }
-      .event-grid a { flex:0 0 calc((100% - 36px)/3); min-width:0; scroll-snap-align:start; font:22px Georgia,serif; color:var(--wine); padding-bottom:6px; outline-offset:-3px }
+      .event-grid > * { flex:0 0 calc((100% - 36px)/3); min-width:0; scroll-snap-align:start; font:22px Georgia,serif; color:var(--wine); padding-bottom:6px; outline-offset:-3px }
       .event-grid img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:16px; margin-bottom:14px }
+      .props-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:60% 1fr; gap:5px; aspect-ratio:3/4; margin-bottom:14px; border-radius:16px; overflow:hidden }
+      .props-grid a { min-width:0; min-height:0 }
+      .props-grid a:first-child { grid-column:span 2 }
+      .props-grid img { height:100%; margin:0; border-radius:0 }
       .controls { display:flex; justify-content:center; align-items:center; gap:20px; margin:24px auto 64px; font-variant-numeric:tabular-nums }
       .controls button { background:var(--wine); color:white; border:none; border-radius:50%; width:46px; height:46px; cursor:pointer; font-size:22px }
-      @media(max-width:768px) { .event-grid a { flex-basis:100% } .intro { padding-top:150px } }
+      @media(max-width:768px) { .event-grid > * { flex-basis:100% } .intro { padding-top:150px } }
       @media(min-width:769px) and (max-width:940px) { .nav-links a { font-size:13px } .nav-links .nav-book-now { padding:10px 14px } }
     </style>
 
@@ -147,7 +151,7 @@
           <li><a href="#packages">Packages</a></li>
           <li><a href="#addons">Add-ons</a></li>
           <li><a href="#layouts">Layouts</a></li>
-          <li><a href="#events">Events</a></li>
+          <li><a href="#events">Setups</a></li>
           <li><a href="#booking-process">Booking</a></li>
           <li><a href="#contact">Contact</a></li>
           <li>
@@ -406,23 +410,26 @@
       <section class="section gallery section-alt" id="events">
         <div class="section-header">
           <span class="section-label">Mirrorly on location</span>
-          <h2 class="section-title">Event Photos</h2>
+          <h2 class="section-title">Booth Setups &amp; Props</h2>
         </div>
-        <div class="event-grid" id="slides" role="region" aria-label="Event photos" tabindex="0">
-          <a href="assets/event-0.webp"><img loading="lazy" src="assets/event-0.webp" alt="">Floral backdrop ↗</a>
-          <a href="assets/event-5.webp"><img loading="lazy" src="assets/event-5.webp" alt="">Golden lights ↗</a>
-          <a href="assets/event-2.webp"><img loading="lazy" src="assets/event-2.webp" alt="">Glasses & headbands ↗</a>
-          <a href="assets/event-6.webp"><img loading="lazy" src="assets/event-6.webp" alt="">Blush drapery ↗</a>
-          <a href="assets/event-1.webp"><img loading="lazy" src="assets/event-1.webp" alt="">Wedding signs ↗</a>
-          <a href="assets/event-4.webp"><img loading="lazy" src="assets/event-4.webp" alt="">Gold shimmer backdrop ↗</a>
-          <a href="assets/event-3.webp"><img loading="lazy" src="assets/event-3.webp" alt="">Birthday props ↗</a>
-          <a href="assets/mirrorly-debut.webp"><img loading="lazy" src="assets/mirrorly-debut.webp" alt="">Debut setup ↗</a>
-          <a href="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png"><img loading="lazy" src="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png" alt="">Red carpet setup ↗</a>
+        <div class="event-grid" id="slides" role="region" aria-label="Booth setups and props" tabindex="0">
+          <a href="assets/mirrorly-debut.webp"><img loading="lazy" src="assets/mirrorly-debut.webp" alt="">Debut Setup ↗</a>
+          <a href="assets/event-5.webp"><img loading="lazy" src="assets/event-5.webp" alt="">Birthday Setup ↗</a>
+          <a href="assets/event-0.webp"><img loading="lazy" src="assets/event-0.webp" alt="">Wedding Setup ↗</a>
+          <a href="assets/event-6.webp"><img loading="lazy" src="assets/event-6.webp" alt="">Corporate Event Setup ↗</a>
+          <div class="props-card">
+            <div class="props-grid">
+              <a href="assets/event-2.webp"><img loading="lazy" src="assets/event-2.webp" alt="Glasses and headbands"></a>
+              <a href="assets/event-1.webp"><img loading="lazy" src="assets/event-1.webp" alt="Wedding signs"></a>
+              <a href="assets/event-3.webp"><img loading="lazy" src="assets/event-3.webp" alt="Birthday props"></a>
+            </div>
+            Props
+          </div>
         </div>
         <div class="controls">
-          <button type="button" aria-label="Previous event photo">←</button>
+          <button type="button" aria-label="Previous gallery card">←</button>
           <span aria-live="polite"></span>
-          <button type="button" aria-label="Next event photo">→</button>
+          <button type="button" aria-label="Next gallery card">→</button>
         </div>
         <script>
           (() => {
