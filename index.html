@@ -40,13 +40,13 @@
       h1,.section-title,.package-name,.booking-process-title,.contact-title {
         font:normal clamp(40px,4vw,62px)/1.05 Georgia,serif; letter-spacing:-.045em
       }
-      h1 { font-size:clamp(54px,6.55vw,86px); margin:24px 0 }
+      h1 { font-size:clamp(36px,5.1vw,68px); margin:24px 0 }
       h1 i { color:var(--wine) }
       .pitch { max-width:440px; font-size:18px; line-height:1.65; color:#674e52 }
       .actions { display:flex; align-items:center; gap:28px; margin-top:32px; font-weight:500 }
       .actions a:last-child { color:var(--wine); border-bottom:1px solid }
       .portrait { position:relative; aspect-ratio: .87 }
-      .portrait img { width:100%; height:100%; position:absolute; object-fit:cover; object-position:75% 52%; border-radius:50% 50% 8px 8px / 44% 44% 8px 8px; outline:1px solid #bc8a66; outline-offset:9px }
+      .portrait img { width:100%; height:100%; position:absolute; object-fit:cover; object-position:50% 92%; border-radius:50% 50% 8px 8px / 44% 44% 8px 8px; outline:1px solid #bc8a66; outline-offset:9px }
       .portrait span { position:absolute; top:5%; left:4%; font:80px/1 Georgia; color:var(--wine); text-shadow:0 0 6px var(--paper) }
       .section { scroll-margin-top:72px; color:var(--paper); background:var(--black) }
       .section-alt { background:#f6eae2; color:var(--ink) }
@@ -67,7 +67,7 @@
       .booking-step-card,.layout-card,.footer,.contact { color:var(--paper) }
       @media(max-width:768px) {
         .intro { display:flex; flex-direction:column; padding:108px 0 48px; text-align:center; gap:42px }
-        h1 { font-size:10.5vw; margin:16px 0 }
+        h1 { font-size:10vw; margin:16px 0 }
         .eyebrow { font-size:10px }
         .pitch { font-size:16px; margin:auto }
         .actions { justify-content:center; gap:18px; font-size:14px; margin-top:22px }
@@ -86,6 +86,16 @@
       .packages-grid { row-gap:40px }
       @media(max-width:980px) { .nav-links { gap:16px } .package-card { padding:28px 20px } }
       @media(max-width:768px) { .nav-links.active { max-height:80vh; overflow:auto } }
+      .guide { margin:36px auto 0; text-align:center; max-width:660px }
+      .guide summary { cursor:pointer; text-decoration:underline; text-underline-offset:5px; padding:12px }
+      .guide dl { text-align:left; margin:18px auto; padding:24px; background:var(--black-soft); border-radius:16px }
+      .guide dt { font:24px Georgia,serif }
+      .guide dd { margin:6px 0 18px; color:var(--gray-light) }
+      .event-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:880px; margin:0 auto 72px }
+      .event-grid a { font:24px Georgia,serif; color:var(--wine) }
+      .event-grid img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 90%; border-radius:16px; margin-bottom:16px }
+      @media(max-width:768px) { .event-grid { grid-template-columns:1fr; gap:32px } }
+      @media(min-width:769px) and (max-width:940px) { .nav-links a { font-size:13px } .nav-links .nav-book-now { padding:10px 14px } }
     </style>
 
     <meta
@@ -128,6 +138,7 @@
           <li><a href="#packages">Packages</a></li>
           <li><a href="#addons">Add-ons</a></li>
           <li><a href="#layouts">Layouts</a></li>
+          <li><a href="#events">Events</a></li>
           <li><a href="#booking-process">Booking</a></li>
           <li><a href="#contact">Contact</a></li>
           <li>
@@ -158,7 +169,7 @@
       <section class="intro">
         <div>
           <p class="eyebrow">✦ &nbsp; Cagayan de Oro & nearby areas</p>
-          <h1>Meet your<br>mirror <i>moment.</i></h1>
+          <h1>Make a memorable<br><i>mirror moment</i><br>with us.</h1>
           <p class="pitch">An interactive mirror photobooth for weddings, birthdays, debuts and corporate events. Strike a pose and take home a print.</p>
           <div class="actions">
             <a class="reserve" href="https://m.me/mirrorly.cdo" target="_blank" rel="noopener noreferrer">Book Now &nbsp; ↗</a>
@@ -166,7 +177,7 @@
           </div>
         </div>
         <div class="portrait">
-          <img src="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png" alt="Mirrorly’s illuminated mirror booth and red carpet at an event" fetchpriority="high">
+          <img src="assets/mirrorly-debut.webp" alt="Mirrorly’s interactive mirror, lighting and props at a debut" fetchpriority="high">
           <span aria-hidden="true">✦</span>
         </div>
       </section>
@@ -371,9 +382,26 @@
             <p class="layout-name">Polaroid</p>
           </div>
         </div>
+        <details class="guide">
+          <summary>Click here to view more</summary>
+          <dl>
+            <dt>4R Portrait</dt><dd>A vertical 4 × 6 inch print for couples and close-ups.</dd>
+            <dt>Photo Strips</dt><dd>A sequence of poses on a narrow keepsake strip.</dd>
+            <dt>4R Landscape</dt><dd>A horizontal 6 × 4 inch print with space for groups.</dd>
+            <dt>Polaroid</dt><dd>A framed photo with room for your event name and date below.</dd>
+          </dl>
+          <a href="https://m.me/mirrorly.cdo" target="_blank" rel="noopener noreferrer">Ask for sample layouts ↗</a>
+        </details>
       </section>
-
-      <section class="section gallery section-alt">
+      <section class="section gallery section-alt" id="events">
+        <div class="section-header">
+          <span class="section-label">Mirrorly on location</span>
+          <h2 class="section-title">Event Photos</h2>
+        </div>
+        <div class="event-grid">
+          <a href="assets/mirrorly-debut.webp"><img src="assets/mirrorly-debut.webp" loading="lazy" alt="View full debut booth setup">Debut setup ↗</a>
+          <a href="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png"><img src="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png" loading="lazy" alt="View full red carpet booth setup">Red carpet setup ↗</a>
+        </div>
         <div class="section-header">
           <span class="section-label">What you get</span>
           <h2 class="section-title">Our Booth</h2>
