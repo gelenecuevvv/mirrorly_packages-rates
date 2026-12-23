@@ -122,10 +122,17 @@
       .package-description { color:#60464c }
       .booking-process .reserve { margin-top:24px; background:var(--paper); color:var(--wine) }
       @media(min-width:769px) {
-        .event-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; scroll-snap-type:none; padding-bottom:56px }
+        #slides { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; scroll-snap-type:none; padding-bottom:56px }
         #slides { grid-template-columns:repeat(5,minmax(0,1fr)) }
         #slides > * { font-size:clamp(17px,1.5vw,22px) }
-        .event-grid + .controls { display:none }
+        #slides + .controls { display:none }
+        .client-carousel { position:relative; padding-bottom:60px }
+        #clients .controls { margin:0; padding:0 }
+        #clients .controls span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+        #clients .controls button { position:absolute; top:calc(50% - 30px); transform:translateY(-50%); display:grid; place-items:center; border:2px solid var(--paper); box-shadow:0 3px 12px #371e2633 }
+        #clients .controls button:first-child { left:-22px }
+        #clients .controls button:last-child { right:-22px }
+        #clients .controls button:hover { background:var(--ink) }
         #client-slides > * { padding:0 }
       }
       @media(min-width:769px) and (max-width:1050px) {
@@ -203,7 +210,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="nav-book-now"
-              >Book Now</a
+              >Book Now <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a
             >
           </li>
         </ul>
@@ -228,7 +235,7 @@
           <h1>Make a memorable<br><i>mirror moment</i><br>with us.</h1>
           <p class="pitch">An interactive mirror photobooth for weddings, birthdays, debuts and corporate events. Strike a pose and take home a print.</p>
           <div class="actions">
-            <a class="reserve" href="https://docs.google.com/forms/d/e/1FAIpQLScuUjDFmClA7EQBRVihvLTMVr2d_t_uTiEHqFJIddqsxHKqyA/viewform?usp=header" target="_blank" rel="noopener noreferrer">Book Now &nbsp; ↗</a>
+            <a class="reserve" href="https://docs.google.com/forms/d/e/1FAIpQLScuUjDFmClA7EQBRVihvLTMVr2d_t_uTiEHqFJIddqsxHKqyA/viewform?usp=header" target="_blank" rel="noopener noreferrer">Book Now <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
             <a href="#packages">View packages &nbsp; ↓</a>
           </div>
         </div>
@@ -303,7 +310,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="cta-button"
-            >Book Now</a
+            >Book Now <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a
           >
         </div>
       </section>
@@ -456,6 +463,7 @@
           <h2 class="section-title">Client Moments</h2>
           <div class="section-title-line"></div>
         </div>
+        <div class="client-carousel">
         <div class="event-grid" id="client-slides" role="region" aria-label="Client photos" tabindex="0">
           <a href="assets/moment-5.webp"><img loading="lazy" decoding="async" src="assets/moment-5.webp" alt="Bride and guests smiling against golden lights"></a>
           <a href="assets/moment-3.webp"><img loading="lazy" decoding="async" src="assets/moment-3.webp" alt="Four guests in pink and gold against a floral backdrop"></a>
@@ -468,9 +476,10 @@
           <a href="assets/moment-6.webp"><img loading="lazy" decoding="async" src="assets/moment-6.webp" alt="Guests holding wedding signs and wearing party glasses"></a>
         </div>
         <div class="controls">
-          <button type="button" aria-label="Previous client photo">←</button>
+          <button type="button" aria-label="Previous client photo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M15 5l-7 7 7 7"/></svg></button>
           <span aria-live="polite"></span>
-          <button type="button" aria-label="Next client photo">→</button>
+          <button type="button" aria-label="Next client photo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
         </div>
       </section>
       <section class="section gallery section-alt" id="events">
@@ -501,7 +510,7 @@
           document.querySelectorAll('#client-slides, #slides').forEach(rail => {
             const [prev, count, next] = rail.nextElementSibling.children;
             function update() {
-              if (window.innerWidth > 768) {
+              if (rail.id === 'slides' && window.innerWidth > 768) {
                 rail.removeAttribute('tabindex');
                 return;
               }
@@ -718,7 +727,7 @@
             </p>
           </div>
         </div>
-        <a class="reserve" href="https://docs.google.com/forms/d/e/1FAIpQLScuUjDFmClA7EQBRVihvLTMVr2d_t_uTiEHqFJIddqsxHKqyA/viewform?usp=header" target="_blank" rel="noopener noreferrer">Open booking form ↗</a>
+        <a class="reserve" href="https://docs.google.com/forms/d/e/1FAIpQLScuUjDFmClA7EQBRVihvLTMVr2d_t_uTiEHqFJIddqsxHKqyA/viewform?usp=header" target="_blank" rel="noopener noreferrer">Open booking form <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <p class="booking-process-tagline">
           Then get ready to see your event turned into timeless memories!
         </p>
