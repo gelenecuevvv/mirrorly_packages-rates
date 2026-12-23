@@ -170,8 +170,6 @@
       .intro .portrait { width:90%; justify-self:center }
       .intro .portrait > img { inset:0; outline-color:#ffffff80; box-shadow:0 26px 54px #0007 }
       .intro .portrait span { color:white; text-shadow:0 0 24px #ffffff60; left:1%; top:2% }
-      .keepsakes { position:absolute; bottom:-5%; right:-9%; width:29%; padding:2% 2% 5%; background:white; box-shadow:0 8px 24px #0006; transform:rotate(9deg); display:grid; gap:5px }
-      .portrait .keepsakes img { position:static; aspect-ratio:1.35; height:auto; object-position:50% 59%; border-radius:0; outline:none }
       @media(max-width:768px) {
         .intro { padding:155px 6% 62px; gap:44px }
         .intro h1 { font-size:min(10vw,58px) }
@@ -188,11 +186,10 @@
       @keyframes rise { from { opacity:0; translate:0 20px } to { opacity:1; translate:0 0 } }
       @keyframes twinkle { 50% { scale:.8; rotate:22deg } }
       @media(prefers-reduced-motion:no-preference) {
-        .intro > div:first-child > *, .portrait,.keepsakes,#viewer[open] { animation:rise .65s ease-out backwards }
+        .intro > div:first-child > *, .portrait,#viewer[open] { animation:rise .65s ease-out backwards }
         .intro h1 { animation-delay:.09s!important }
         .intro .pitch { animation-delay:.18s!important }
         .intro .actions { animation-delay:.26s!important }
-        .keepsakes { animation-delay:.4s }
         .portrait span { animation:twinkle 5s ease-in-out infinite }
         #viewer[open] { animation-duration:.2s }
         .reserve,.controls button,#viewer button { transition:scale .22s,background .22s,opacity .22s }
@@ -244,7 +241,7 @@
       setInterval(refreshRates, 60000);
     </script>
     <header class="header">
-      <a class="promo" href="https://www.facebook.com/share/p/192rKpuAUx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><strong>✦ ONGOING PROMO!</strong> <u>View on Facebook ↗</u></a>
+      <a class="promo" href="https://www.facebook.com/share/p/192rKpuAUx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><strong>✦ ONGOING PROMO!</strong> <u>View on Facebook <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></u></a>
       <nav class="nav">
         <a href="#" class="logo">
           <img
@@ -299,11 +296,6 @@
         <div class="portrait">
           <img src="assets/mirrorly-debut.webp" alt="Mirrorly’s interactive mirror, lighting and props at a debut" fetchpriority="high">
           <span aria-hidden="true">✦</span>
-          <div class="keepsakes" aria-hidden="true">
-            <img src="assets/moment-3.webp" alt="">
-            <img src="assets/moment-5.webp" alt="">
-            <img src="assets/moment-7.webp" alt="">
-          </div>
         </div>
       </section>
 
@@ -507,7 +499,7 @@
             <p class="layout-name">Polaroid</p>
           </div>
         </div>
-        <div class="guide"><a class="reserve" href="https://www.facebook.com/share/p/1KcrunqTyK/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Click here to view more ↗</a></div>
+        <div class="guide"><a class="reserve" href="https://www.facebook.com/share/p/1KcrunqTyK/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Click here to view more <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
         <details class="guide" style="margin-top:8px">
           <summary>Compare print formats</summary>
           <dl>
@@ -516,7 +508,7 @@
             <dt>4R Landscape</dt><dd>A horizontal 6 × 4 inch print with space for groups.</dd>
             <dt>Polaroid</dt><dd>A framed photo with room for your event name and date below.</dd>
           </dl>
-          <a href="https://m.me/mirrorly.cdo" target="_blank" rel="noopener noreferrer">Ask for sample layouts ↗</a>
+          <a href="https://m.me/mirrorly.cdo" target="_blank" rel="noopener noreferrer">Ask for sample layouts <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </details>
       </section>
       <section class="section section-alt" id="clients">
@@ -550,10 +542,10 @@
           <h2 class="section-title">Booth Setups &amp; Props</h2>
         </div>
         <div class="event-grid" id="slides" role="region" aria-label="Booth setups and props" tabindex="0">
-          <a href="assets/mirrorly-debut.webp"><img loading="lazy" src="assets/mirrorly-debut.webp" alt="">Debut Setup ↗</a>
-          <a href="assets/event-5.webp"><img loading="lazy" src="assets/event-5.webp" alt="">Birthday Setup ↗</a>
-          <a href="assets/event-0.webp"><img loading="lazy" src="assets/event-0.webp" alt="">Wedding Setup ↗</a>
-          <a href="assets/event-6.webp"><img loading="lazy" src="assets/event-6.webp" alt="">Corporate Event Setup ↗</a>
+          <a href="assets/mirrorly-debut.webp"><img loading="lazy" src="assets/mirrorly-debut.webp" alt="">Debut Setup <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="assets/event-5.webp"><img loading="lazy" src="assets/event-5.webp" alt="">Birthday Setup <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="assets/event-0.webp"><img loading="lazy" src="assets/event-0.webp" alt="">Wedding Setup <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="assets/event-6.webp"><img loading="lazy" src="assets/event-6.webp" alt="">Corporate Event Setup <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           <div class="props-card">
             <div class="props-grid">
               <a href="assets/event-2.webp"><img loading="lazy" src="assets/event-2.webp" alt="Glasses and headbands"></a>
