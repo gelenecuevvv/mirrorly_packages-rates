@@ -152,6 +152,54 @@
       .social-btn { background:white; border-color:#ddd; color:black }
       .social-btn:hover { background:#eee; border-color:#aaa }
       #clients .controls button:hover { background:#333 }
+      /* Spotlight and keepsake strip */
+      .intro {
+        isolation:isolate; position:relative; color:white;
+        width:100%; padding:184px max(6%,calc((100% - 1130px)/2)) 84px;
+        overflow:hidden; background:radial-gradient(ellipse at 80% 55%,#494949 0%,#191919 40%,#090909 76%);
+      }
+      .intro::before,.intro::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:-1 }
+      .intro::before { background:repeating-radial-gradient(ellipse 31% 60% at 75% 62%,transparent 0 94%,#ffffff22 94.1% 94.25%,transparent 94.4% 100%); mask-image:linear-gradient(90deg,transparent 28%,black 90%) }
+      .intro::after,#clients { background-image:radial-gradient(#ffffff21 .7px,transparent .9px); background-size:6px 6px }
+      #clients { background-color:#fafafa; background-image:radial-gradient(#00000016 .65px,transparent .95px); background-size:9px 9px }
+      .intro .eyebrow,.intro h1,.intro h1 i,.intro .actions a:last-child { color:white }
+      .intro h1 { line-height:1.03; letter-spacing:-.052em }
+      .intro h1 i { font-size:1.13em; color:#e1e1e1 }
+      .intro .pitch { color:#d7d7d7 }
+      .intro .reserve { background:white; color:black }
+      .intro .portrait { width:90%; justify-self:center }
+      .intro .portrait > img { inset:0; outline-color:#ffffff80; box-shadow:0 26px 54px #0007 }
+      .intro .portrait span { color:white; text-shadow:0 0 24px #ffffff60; left:1%; top:2% }
+      .keepsakes { position:absolute; bottom:-5%; right:-9%; width:29%; padding:2% 2% 5%; background:white; box-shadow:0 8px 24px #0006; transform:rotate(9deg); display:grid; gap:5px }
+      .portrait .keepsakes img { position:static; aspect-ratio:1.35; height:auto; object-position:50% 59%; border-radius:0; outline:none }
+      @media(max-width:768px) {
+        .intro { padding:155px 6% 62px; gap:44px }
+        .intro h1 { font-size:min(10vw,58px) }
+        .intro .portrait { width:min(78vw,360px) }
+        .intro::before { background:repeating-radial-gradient(circle at 50% 80%,transparent 0 33px,#ffffff19 34px,transparent 35px); mask-image:linear-gradient(transparent 42%,black) }
+        .intro .actions { flex-wrap:wrap }
+      }
+      #viewer { overflow:hidden; background:#101010 }
+      #viewer img { touch-action:pan-y pinch-zoom; user-select:none }
+      #viewer button { z-index:1 }
+      #viewer .step { top:50%; transform:translateY(-50%); background:#000b; color:white; border:1px solid #fff7 }
+      #viewer .back { left:10px; right:auto }
+      #viewer .counter { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); background:#000b; color:white; padding:4px 14px; border-radius:22px; font-size:13px; pointer-events:none }
+      @keyframes rise { from { opacity:0; translate:0 20px } to { opacity:1; translate:0 0 } }
+      @keyframes twinkle { 50% { scale:.8; rotate:22deg } }
+      @media(prefers-reduced-motion:no-preference) {
+        .intro > div:first-child > *, .portrait,.keepsakes,#viewer[open] { animation:rise .65s ease-out backwards }
+        .intro h1 { animation-delay:.09s!important }
+        .intro .pitch { animation-delay:.18s!important }
+        .intro .actions { animation-delay:.26s!important }
+        .keepsakes { animation-delay:.4s }
+        .portrait span { animation:twinkle 5s ease-in-out infinite }
+        #viewer[open] { animation-duration:.2s }
+        .reserve,.controls button,#viewer button { transition:scale .22s,background .22s,opacity .22s }
+        .reserve:hover,.controls button:hover,#viewer button:hover { scale:1.05 }
+        .section-header.arrive { animation:rise .55s ease-out }
+      }
+      @media(prefers-reduced-motion:reduce) { .scroll-animate { opacity:1!important; transform:none!important; transition:none!important } }
     </style>
 
     <meta
@@ -251,6 +299,11 @@
         <div class="portrait">
           <img src="assets/mirrorly-debut.webp" alt="Mirrorly’s interactive mirror, lighting and props at a debut" fetchpriority="high">
           <span aria-hidden="true">✦</span>
+          <div class="keepsakes" aria-hidden="true">
+            <img src="assets/moment-3.webp" alt="">
+            <img src="assets/moment-5.webp" alt="">
+            <img src="assets/moment-7.webp" alt="">
+          </div>
         </div>
       </section>
 
@@ -900,22 +953,67 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
       <img alt="">
+      <button class="step back" type="button" aria-label="Previous photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="step forward" type="button" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="counter" aria-live="polite"></span>
     </dialog>
     <script>
       (() => {
         const viewer = document.getElementById('viewer');
         const image = viewer.querySelector('img');
+        let photos, index, touch;
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        function show(delta) {
+          index = (index + delta + photos.length) % photos.length;
+          const link = photos[index];
+          image.src = link.href;
+          image.alt = link.querySelector('img').alt || link.textContent.replace('↗','').trim();
+          viewer.querySelector('.counter').textContent = (index + 1) + ' / ' + photos.length;
+          if (delta && !reduced.matches) {
+            image.animate([{ transform:'translateX(' + delta * 28 + 'px)', opacity:.45 },
+              { transform:'translateX(0)', opacity:1 }], {duration:240,easing:'ease-out'});
+          }
+        }
+        viewer.querySelector('.back').onclick = () => show(-1);
+        viewer.querySelector('.forward').onclick = () => show(1);
+        viewer.addEventListener('keydown', event => {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            show(event.key === 'ArrowLeft' ? -1 : 1);
+          }
+        });
+        image.addEventListener('touchstart', e => {
+          touch = e.touches.length === 1 ? e.touches[0] : null;
+        }, {passive:true});
+        image.addEventListener('touchcancel', () => { touch = null; });
+        image.addEventListener('touchend', e => {
+          if (!touch) return;
+          const dx = e.changedTouches[0].clientX - touch.clientX;
+          const dy = e.changedTouches[0].clientY - touch.clientY;
+          touch = null;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)*1.4) show(dx < 0 ? 1 : -1);
+        }, {passive:true});
         document.querySelectorAll('.event-grid a').forEach(link => {
           link.setAttribute('aria-haspopup', 'dialog');
           link.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
             event.preventDefault();
-            image.src = link.href;
-            image.alt = link.querySelector('img').alt || link.textContent.replace('↗','').trim();
+            photos = Array.from(link.closest('.event-grid').querySelectorAll('a'));
+            index = photos.indexOf(link);
+            show(0);
             viewer.showModal();
           });
         });
         viewer.querySelector('button').onclick = () => viewer.close();
+        if ('IntersectionObserver' in window && !reduced.matches) {
+          const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) if (entry.isIntersecting) {
+              entry.target.classList.add('arrive');
+              observer.unobserve(entry.target);
+            }
+          });
+          document.querySelectorAll('.section-header').forEach(el => observer.observe(el));
+        }
         viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
       })();
     </script>
