@@ -116,6 +116,26 @@
         .nav-links a { font-size:13px }
         .nav-links .nav-book-now { padding:10px 12px }
       }
+      .deadline { margin:16px auto 0; color:var(--wine) }
+      .rates { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:16px 0; color:var(--wine); font-size:30px }
+      .rates del { font-size:17px; color:#70585a }
+      .package-description { color:#60464c }
+      .booking-process .reserve { margin-top:24px; background:var(--paper); color:var(--wine) }
+      @media(min-width:769px) {
+        .event-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; scroll-snap-type:none; padding-bottom:56px }
+        #slides { grid-template-columns:repeat(5,minmax(0,1fr)) }
+        #slides > * { font-size:clamp(17px,1.5vw,22px) }
+        .event-grid + .controls { display:none }
+        #client-slides > * { padding:0 }
+      }
+      @media(min-width:769px) and (max-width:1050px) {
+        #slides { grid-template-columns:repeat(6,minmax(0,1fr)) }
+        #slides > * { grid-column:span 2 }
+        #slides > :nth-child(4) { grid-column:2 / span 2 }
+        .packages-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+        .package-card { padding:28px 14px }
+        .package-name { font-size:30px }
+      }
     </style>
 
     <meta
@@ -145,6 +165,20 @@
     </script>
   </head>
   <body>
+    <script>
+      function refreshRates() {
+        const expired = Date.now() >= Date.parse('2027-01-01T00:00:00+08:00');
+        document.querySelector('.promo').hidden = expired;
+        document.querySelector('.deadline').hidden = expired;
+        document.querySelectorAll('.rates').forEach(rate => {
+          if (expired && rate.querySelector('del')) rate.textContent = rate.querySelector('del')?.textContent || rate.textContent;
+        });
+        if (expired) document.querySelector('.promo').style.display = 'none';
+      }
+      document.addEventListener('DOMContentLoaded', refreshRates);
+      document.addEventListener('visibilitychange', refreshRates);
+      setInterval(refreshRates, 60000);
+    </script>
     <header class="header">
       <a class="promo" href="https://www.facebook.com/share/p/192rKpuAUx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><strong>✦ ONGOING PROMO!</strong> <u>View on Facebook ↗</u></a>
       <nav class="nav">
@@ -165,7 +199,7 @@
           <li><a href="#contact">Contact</a></li>
           <li>
             <a
-              href="https://m.me/mirrorly.cdo"
+              href="https://docs.google.com/forms/d/e/1FAIpQLScuUjDFmClA7EQBRVihvLTMVr2d_t_uTiEHqFJIddqsxHKqyA/viewform?usp=header"
               target="_blank"
               rel="noopener noreferrer"
               class="nav-book-now"
@@ -194,7 +228,7 @@
           <h1>Make a memorable<br><i>mirror moment</i><br>with us.</h1>
           <p class="pitch">An interactive mirror photobooth for weddings, birthdays, debuts and corporate events. Strike a pose and take home a print.</p>
           <div class="actions">
-            <a class="reserve" href="https://m.me/mirrorly.cdo" target="_blank" rel="noopener noreferrer">Book Now &nbsp; ↗</a>
+            <a class="reserve" href="https://docs.google.com/forms/d/e/1FAIpQLScuUjDFmClA7EQBRVihvLTMVr2d_t_uTiEHqFJIddqsxHKqyA/viewform?usp=header" target="_blank" rel="noopener noreferrer">Book Now &nbsp; ↗</a>
             <a href="#packages">View packages &nbsp; ↓</a>
           </div>
         </div>
@@ -208,17 +242,20 @@
         <div class="section-header">
           <span class="section-label">Choose Your Experience</span>
           <h2 class="section-title">Our Packages</h2>
+          <p class="deadline">Limited-time rates for bookings confirmed on or before <strong>December 31, 2026</strong>.</p>
           <div class="section-title-line"></div>
         </div>
         <div class="packages-grid">
           <article class="package-card">
-            <h3 class="package-name">Essential<small>₱8,000</small></h3>
-            <p class="package-description"><em>Best for Intimate Events</em></p>
+            <h3 class="package-name">Essential</h3>
+            <p class="package-description">Up to 70 guests</p>
+            <p class="rates"><del>₱8,000</del> <strong class="sale">₱6,999</strong></p>
             <ul class="package-features">
-              <li><strong>2 Hours</strong> of Unlimited Photo Sessions</li>
-              <li>1 Print per Session</li>
-              <li>Choice of 1 Photo Layout</li>
-              <li>Digital Copies via Google Drive or Facebook</li>
+              <li><strong>2 hours</strong> of unlimited shots</li>
+              <li>1 print per session</li>
+              <li>1 photo layout</li>
+              <li>Digital copies</li>
+              <li><strong>Photo print only</strong></li>
             </ul>
           </article>
           <article class="package-card package-featured">
@@ -236,34 +273,33 @@
                 Most Popular
               </span>
             </span>
-            <h3 class="package-name">Signature<small>₱10,500</small></h3>
-            <p class="package-description"><em>Our Most Popular Choice</em></p>
+            <h3 class="package-name">Signature</h3>
+            <p class="package-description">Up to 150 guests</p>
+            <p class="rates"><del>₱10,500</del> <strong class="sale">₱8,499</strong></p>
             <ul class="package-features">
-              <li><strong>3 Hours</strong> of Unlimited Photo Sessions</li>
-              <li>1 Print per Session</li>
-              <li>Choice of 2 Photo Layouts</li>
-              <li>Photo Standee</li>
-              <li>Digital Copies via Google Drive or Facebook</li>
+              <li><strong>3 hours</strong> of unlimited shots</li>
+              <li>1 print per session</li>
+              <li>2 photo layouts</li>
+              <li>Digital copies</li>
+              <li><strong>Photo frame standee</strong></li>
             </ul>
           </article>
           <article class="package-card">
-            <h3 class="package-name">Luxe<small>₱13,000</small></h3>
-            <p class="package-description">
-              <em>Best for Grand Celebrations</em>
-            </p>
+            <h3 class="package-name">Luxe</h3>
+            <p class="package-description">More than 150 guests</p>
+            <p class="rates"><del>₱13,000</del> <strong class="sale">₱9,999</strong></p>
             <ul class="package-features">
-              <li><strong>4 Hours</strong> of Unlimited Photo Sessions</li>
-              <li>1 Print per Session</li>
-              <li>Choice of 3 Photo Layouts</li>
-              <li>Photo Standee</li>
-              <li>Photo Magnet Souvenir</li>
-              <li>Digital Copies via Google Drive or Facebook</li>
+              <li><strong>4 hours</strong> of unlimited shots</li>
+              <li>1 print per session</li>
+              <li>3 photo layouts</li>
+              <li>Digital copies</li>
+              <li><strong>Upgraded to magnetic sheets</strong></li>
             </ul>
           </article>
         </div>
         <div class="section-cta">
           <a
-            href="https://m.me/mirrorly.cdo"
+            href="https://docs.google.com/forms/d/e/1FAIpQLScuUjDFmClA7EQBRVihvLTMVr2d_t_uTiEHqFJIddqsxHKqyA/viewform?usp=header"
             target="_blank"
             rel="noopener noreferrer"
             class="cta-button"
@@ -297,15 +333,14 @@
               INCLUSIONS (FOR ALL PACKAGES)
             </h3>
             <ul class="inclusions-list">
-              <li>65" Interactive Mirror Touchscreen</li>
-              <li>Boomerang & GIF Features</li>
-              <li>Instant Photo Printing & Digital Sharing</li>
-              <li>High-Quality Photo Output</li>
-              <li>Props</li>
-              <li>Customized Photo Layout</li>
-              <li>Customized Welcome Screen</li>
-              <li>Red Carpet and Stanchions</li>
-              <li>Professional On-Site Booth Attendant</li>
+              <li>65-inch interactive touchscreen</li>
+              <li>Digital copies via Facebook, Google Drive or email</li>
+              <li>Physical and digital props</li>
+              <li>Professional on-site attendants</li>
+              <li>High-quality photo prints</li>
+              <li>Stanchions and red carpet</li>
+              <li>Premium tension fabric backdrop</li>
+              <li>Personalized welcome screen</li>
             </ul>
           </div>
 
@@ -328,10 +363,9 @@
               ADD-ONS
             </h3>
             <ul class="addons-list">
-              <li>Extra Hour – ₱2,000 per Hour</li>
-              <li>Additional Print Copy – ₱50 Each</li>
-              <li>Additional Photo Magnet – ₱30 Each</li>
-              <li>Travel Fee – Rate Depends on Location</li>
+              <li>Additional time — <strong>₱2,000 per hour</strong></li>
+              <li>Additional photo magnet — <strong>₱1,500 per hour</strong></li>
+              <li>Travel fee — Rate depends on location</li>
             </ul>
           </div>
         </div>
@@ -467,6 +501,11 @@
           document.querySelectorAll('#client-slides, #slides').forEach(rail => {
             const [prev, count, next] = rail.nextElementSibling.children;
             function update() {
+              if (window.innerWidth > 768) {
+                rail.removeAttribute('tabindex');
+                return;
+              }
+              rail.tabIndex = 0;
               const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
               const first = Math.round(rail.scrollLeft / step);
               const visible = Math.round(rail.clientWidth / step);
@@ -534,7 +573,7 @@
               </svg>
             </div>
             <h3>Instant Capture & Share</h3>
-            <p>Boomerang, GIF features & digital copies via QR or Email</p>
+            <p>Digital copies via Facebook, Google Drive or email</p>
           </div>
           <div class="booth-card">
             <div class="booth-card-icon" aria-hidden="true">
@@ -679,6 +718,7 @@
             </p>
           </div>
         </div>
+        <a class="reserve" href="https://docs.google.com/forms/d/e/1FAIpQLScuUjDFmClA7EQBRVihvLTMVr2d_t_uTiEHqFJIddqsxHKqyA/viewform?usp=header" target="_blank" rel="noopener noreferrer">Open booking form ↗</a>
         <p class="booking-process-tagline">
           Then get ready to see your event turned into timeless memories!
         </p>
