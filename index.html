@@ -16,11 +16,76 @@
     />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
 
-    <!-- Internal CSS for Favicon -->
     <style>
-      link[rel="icon"] {
-        border-radius: 50%;
+      :root {
+        --paper:#fff9f1; --wine:#76263e; --ink:#371e26;
+        --black:#351823; --black-soft:#452331; --gray-dark:#502939;
+        --gray-mid:#6d4551; --gray-light:#ecdcd7;
       }
+      body { background:var(--paper); color:var(--ink); font-family:Outfit,Arial,sans-serif }
+      .header,.nav-links.active { background:var(--paper); border-color:#eaded6 }
+      .nav-links { align-items:center }
+      .logo-img { filter:brightness(0) saturate(100%) invert(20%) sepia(31%) saturate(2304%) hue-rotate(294deg) }
+      .nav-links a,.nav-links a:hover { color:var(--ink) }
+      .nav-toggle span { background:var(--ink) }
+      .nav-links .nav-book-now,.reserve,.section .cta-button {
+        display:inline-block; background:var(--wine); color:white; padding:12px 26px;
+        border-radius:40px; font-weight:500; border:none; text-align:center
+      }
+      .intro {
+        display:grid; grid-template-columns:1.25fr 1fr; gap:6%; align-items:center;
+        width:min(88%,1130px); margin:auto; padding:140px 0 76px
+      }
+      .eyebrow,.section-label { font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--wine) }
+      h1,.section-title,.package-name,.booking-process-title,.contact-title {
+        font:normal clamp(40px,4vw,62px)/1.05 Georgia,serif; letter-spacing:-.045em
+      }
+      h1 { font-size:clamp(54px,6.55vw,86px); margin:24px 0 }
+      h1 i { color:var(--wine) }
+      .pitch { max-width:440px; font-size:18px; line-height:1.65; color:#674e52 }
+      .actions { display:flex; align-items:center; gap:28px; margin-top:32px; font-weight:500 }
+      .actions a:last-child { color:var(--wine); border-bottom:1px solid }
+      .portrait { position:relative; aspect-ratio: .87 }
+      .portrait img { width:100%; height:100%; position:absolute; object-fit:cover; object-position:75% 52%; border-radius:50% 50% 8px 8px / 44% 44% 8px 8px; outline:1px solid #bc8a66; outline-offset:9px }
+      .portrait span { position:absolute; top:5%; left:4%; font:80px/1 Georgia; color:var(--wine); text-shadow:0 0 6px var(--paper) }
+      .section { scroll-margin-top:72px; color:var(--paper); background:var(--black) }
+      .section-alt { background:#f6eae2; color:var(--ink) }
+      .section-alt .section-title { color:var(--ink) }
+      .section:not(.section-alt) .section-label { color:#ecc6ac }
+      .section-title-line { background:#bd936e }
+      .package-card,.inclusions-card,.addons-card,.booth-card {
+        background:var(--paper); border:1px solid #e2cfc4; border-radius:20px;
+        --white-pure:var(--ink); --white:var(--ink); --gray-light:#60464c; --accent:var(--wine);
+        color:var(--ink)
+      }
+      .package-card:hover { background:#fffdf9 }
+      .package-name { font-size:36px; color:var(--wine) }
+      .package-name small { display:block; font:600 23px/1.8 Outfit,Arial,sans-serif; letter-spacing:0 }
+      .package-featured { border:2px solid var(--wine) }
+      .package-badge { background:var(--wine); color:white }
+      .package-features li::before { color:var(--wine) }
+      .booking-step-card,.layout-card,.footer,.contact { color:var(--paper) }
+      @media(max-width:768px) {
+        .intro { display:flex; flex-direction:column; padding:108px 0 48px; text-align:center; gap:42px }
+        h1 { font-size:10.5vw; margin:16px 0 }
+        .eyebrow { font-size:10px }
+        .pitch { font-size:16px; margin:auto }
+        .actions { justify-content:center; gap:18px; font-size:14px; margin-top:22px }
+        .reserve { padding:12px 18px }
+        .portrait { width:min(90%,400px) }
+        .portrait span { font-size:54px }
+        .nav-links.active .nav-book-now { padding:12px 26px }
+      }
+      .section { max-width:none; padding-inline:max(5%,calc((100% - 1130px)/2)) }
+      .footer { background:var(--black); --gray:#dfc9c4 }
+      .package-badge-wrap { inset:-16px auto auto 50%; transform:translateX(-50%); width:max-content; height:auto; overflow:visible }
+      .package-badge { position:static; transform:none; width:auto; padding:7px 18px; border-radius:30px }
+      .booking-step-card { color:var(--ink); background:var(--paper) }
+      .booking-process-title { text-transform:none }
+      .section .contact-cta { background:var(--paper); color:var(--wine) }
+      .packages-grid { row-gap:40px }
+      @media(max-width:980px) { .nav-links { gap:16px } .package-card { padding:28px 20px } }
+      @media(max-width:768px) { .nav-links.active { max-height:80vh; overflow:auto } }
     </style>
 
     <meta
@@ -90,43 +155,19 @@
     </header>
 
     <main>
-      <section class="hero">
-        <div
-          class="hero-bg"
-          style="
-            background-image: url('assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png');
-          "
-        ></div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content" style="--hero-gap: 0.15rem">
-          <img
-            src="assets/mirrorly_cdo_logo_white.png"
-            alt="mirrorly CDO"
-            class="hero-logo"
-            style="margin-bottom: 0.15rem"
-          />
-          <div class="hero-divider" style="margin: 0.15rem auto"></div>
-          <p class="hero-tagline" style="margin: 0">
-            The Premium Mirror Photobooth in CDO
-          </p>
-          <p class="hero-events" style="margin-top: 0.15rem">
-            Perfect for Weddings • Birthdays • Debuts • Corporate Events and
-            more!
-          </p>
-          <a
-            href="https://m.me/mirrorly.cdo"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="cta-button hero-book-button"
-            >Book Now</a
-          >
-          <a
-            href="#packages"
-            class="hero-scroll"
-            aria-label="Scroll to packages"
-          >
-            <span class="hero-scroll-icon"></span>
-          </a>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">✦ &nbsp; Cagayan de Oro & nearby areas</p>
+          <h1>Meet your<br>mirror <i>moment.</i></h1>
+          <p class="pitch">An interactive mirror photobooth for weddings, birthdays, debuts and corporate events. Strike a pose and take home a print.</p>
+          <div class="actions">
+            <a class="reserve" href="https://m.me/mirrorly.cdo" target="_blank" rel="noopener noreferrer">Book Now &nbsp; ↗</a>
+            <a href="#packages">View packages &nbsp; ↓</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png" alt="Mirrorly’s illuminated mirror booth and red carpet at an event" fetchpriority="high">
+          <span aria-hidden="true">✦</span>
         </div>
       </section>
 
@@ -138,7 +179,7 @@
         </div>
         <div class="packages-grid">
           <article class="package-card">
-            <h3 class="package-name">ESSENTIAL – ₱8,000</h3>
+            <h3 class="package-name">Essential<small>₱8,000</small></h3>
             <p class="package-description"><em>Best for Intimate Events</em></p>
             <ul class="package-features">
               <li><strong>2 Hours</strong> of Unlimited Photo Sessions</li>
@@ -162,7 +203,7 @@
                 Most Popular
               </span>
             </span>
-            <h3 class="package-name">SIGNATURE – ₱10,500</h3>
+            <h3 class="package-name">Signature<small>₱10,500</small></h3>
             <p class="package-description"><em>Our Most Popular Choice</em></p>
             <ul class="package-features">
               <li><strong>3 Hours</strong> of Unlimited Photo Sessions</li>
@@ -173,7 +214,7 @@
             </ul>
           </article>
           <article class="package-card">
-            <h3 class="package-name">LUXE – ₱13,000</h3>
+            <h3 class="package-name">Luxe<small>₱13,000</small></h3>
             <p class="package-description">
               <em>Best for Grand Celebrations</em>
             </p>
