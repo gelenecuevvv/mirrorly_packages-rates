@@ -25,7 +25,9 @@
       body { background:var(--paper); color:var(--ink); font-family:Outfit,Arial,sans-serif }
       .header,.nav-links.active { background:var(--paper); border-color:#e6e6e6 }
       .nav-links { align-items:center }
-      .logo-img { filter:brightness(0) }
+      .nav .logo { width:138px; height:44px; overflow:hidden }
+      .nav .logo-img { width:100%; height:auto; flex:none }
+      @media(max-width:1040px) { .nav .logo { width:108px; height:40px } }
       .nav-links a,.nav-links a:hover { color:var(--ink) }
       .nav-toggle span { background:var(--ink) }
       .nav-links .nav-book-now,.reserve,.section .cta-button {
@@ -245,7 +247,7 @@
       <nav class="nav">
         <a href="#" class="logo">
           <img
-            src="assets/mirrorly_cdo_logo_white.png"
+            src="assets/mirrorly-logo.webp"
             alt="mirrorly CDO"
             class="logo-img"
           />
