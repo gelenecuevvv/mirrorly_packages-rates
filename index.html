@@ -92,10 +92,17 @@
       .guide dl { text-align:left; margin:18px auto; padding:24px; background:var(--black-soft); border-radius:16px }
       .guide dt { font:24px Georgia,serif }
       .guide dd { margin:6px 0 18px; color:var(--gray-light) }
-      .event-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:880px; margin:0 auto 72px }
-      .event-grid a { font:24px Georgia,serif; color:var(--wine) }
-      .event-grid img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 90%; border-radius:16px; margin-bottom:16px }
-      @media(max-width:768px) { .event-grid { grid-template-columns:1fr; gap:32px } }
+      .promo { display:flex; align-items:center; justify-content:center; gap:1em; height:42px; background:var(--wine); color:white; font-size:clamp(12px,2vw,15px); text-underline-offset:3px }
+      .promo strong { letter-spacing:.06em }
+      .intro { padding-top:182px }
+      .section { scroll-margin-top:130px }
+      .event-grid { display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none }
+      .event-grid::-webkit-scrollbar { display:none }
+      .event-grid a { flex:0 0 calc((100% - 36px)/3); min-width:0; scroll-snap-align:start; font:22px Georgia,serif; color:var(--wine); padding-bottom:6px; outline-offset:-3px }
+      .event-grid img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:16px; margin-bottom:14px }
+      .controls { display:flex; justify-content:center; align-items:center; gap:20px; margin:24px auto 64px; font-variant-numeric:tabular-nums }
+      .controls button { background:var(--wine); color:white; border:none; border-radius:50%; width:46px; height:46px; cursor:pointer; font-size:22px }
+      @media(max-width:768px) { .event-grid a { flex-basis:100% } .intro { padding-top:150px } }
       @media(min-width:769px) and (max-width:940px) { .nav-links a { font-size:13px } .nav-links .nav-book-now { padding:10px 14px } }
     </style>
 
@@ -127,6 +134,7 @@
   </head>
   <body>
     <header class="header">
+      <a class="promo" href="https://www.facebook.com/share/p/192rKpuAUx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><strong>✦ ONGOING PROMO!</strong> <u>View on Facebook ↗</u></a>
       <nav class="nav">
         <a href="#" class="logo">
           <img
@@ -400,10 +408,45 @@
           <span class="section-label">Mirrorly on location</span>
           <h2 class="section-title">Event Photos</h2>
         </div>
-        <div class="event-grid">
-          <a href="assets/mirrorly-debut.webp"><img src="assets/mirrorly-debut.webp" loading="lazy" alt="View full debut booth setup">Debut setup ↗</a>
-          <a href="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png"><img src="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png" loading="lazy" alt="View full red carpet booth setup">Red carpet setup ↗</a>
+        <div class="event-grid" id="slides" role="region" aria-label="Event photos" tabindex="0">
+          <a href="assets/event-0.webp"><img loading="lazy" src="assets/event-0.webp" alt="">Floral backdrop ↗</a>
+          <a href="assets/event-5.webp"><img loading="lazy" src="assets/event-5.webp" alt="">Golden lights ↗</a>
+          <a href="assets/event-2.webp"><img loading="lazy" src="assets/event-2.webp" alt="">Glasses & headbands ↗</a>
+          <a href="assets/event-6.webp"><img loading="lazy" src="assets/event-6.webp" alt="">Blush drapery ↗</a>
+          <a href="assets/event-1.webp"><img loading="lazy" src="assets/event-1.webp" alt="">Wedding signs ↗</a>
+          <a href="assets/event-4.webp"><img loading="lazy" src="assets/event-4.webp" alt="">Gold shimmer backdrop ↗</a>
+          <a href="assets/event-3.webp"><img loading="lazy" src="assets/event-3.webp" alt="">Birthday props ↗</a>
+          <a href="assets/mirrorly-debut.webp"><img loading="lazy" src="assets/mirrorly-debut.webp" alt="">Debut setup ↗</a>
+          <a href="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png"><img loading="lazy" src="assets/for_bg--far-187b525d-6fd7-469d-a0a5-de0fd7816675.png" alt="">Red carpet setup ↗</a>
         </div>
+        <div class="controls">
+          <button type="button" aria-label="Previous event photo">←</button>
+          <span aria-live="polite"></span>
+          <button type="button" aria-label="Next event photo">→</button>
+        </div>
+        <script>
+          (() => {
+            const rail = document.getElementById('slides');
+            const [prev, count, next] = rail.nextElementSibling.children;
+            function update() {
+              const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+              const first = Math.round(rail.scrollLeft / step);
+              const visible = Math.round(rail.clientWidth / step);
+              const total = rail.children.length;
+              count.textContent = (first + 1) + (visible > 1 ? '–' + (first + visible) : '') + ' / ' + total;
+              function move(delta) {
+                const positions = total - visible + 1;
+                rail.scrollTo({left: ((first + delta + positions) % positions) * step,
+                  behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+              }
+              prev.onclick = () => move(-1);
+              next.onclick = () => move(1);
+            }
+            rail.addEventListener('scroll', update);
+            window.addEventListener('resize', update);
+            update();
+          })();
+        </script>
         <div class="section-header">
           <span class="section-label">What you get</span>
           <h2 class="section-title">Our Booth</h2>
