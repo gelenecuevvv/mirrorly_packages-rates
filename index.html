@@ -108,6 +108,14 @@
       .controls button { background:var(--wine); color:white; border:none; border-radius:50%; width:46px; height:46px; cursor:pointer; font-size:22px }
       @media(max-width:768px) { .event-grid > * { flex-basis:100% } .intro { padding-top:150px } }
       @media(min-width:769px) and (max-width:940px) { .nav-links a { font-size:13px } .nav-links .nav-book-now { padding:10px 14px } }
+      #clients { background:var(--paper); padding-bottom:0 }
+      #clients .controls { margin:12px auto 0; padding-bottom:56px }
+      #clients img { object-fit:contain; margin:0 }
+      @media(min-width:769px) and (max-width:1040px) {
+        .nav-links { gap:12px }
+        .nav-links a { font-size:13px }
+        .nav-links .nav-book-now { padding:10px 12px }
+      }
     </style>
 
     <meta
@@ -151,6 +159,7 @@
           <li><a href="#packages">Packages</a></li>
           <li><a href="#addons">Add-ons</a></li>
           <li><a href="#layouts">Layouts</a></li>
+          <li><a href="#clients">Gallery</a></li>
           <li><a href="#events">Setups</a></li>
           <li><a href="#booking-process">Booking</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -407,6 +416,29 @@
           <a href="https://m.me/mirrorly.cdo" target="_blank" rel="noopener noreferrer">Ask for sample layouts ↗</a>
         </details>
       </section>
+      <section class="section section-alt" id="clients">
+        <div class="section-header">
+          <span class="section-label">In front of the mirror</span>
+          <h2 class="section-title">Client Moments</h2>
+          <div class="section-title-line"></div>
+        </div>
+        <div class="event-grid" id="client-slides" role="region" aria-label="Client photos" tabindex="0">
+          <a href="assets/moment-5.webp"><img loading="lazy" decoding="async" src="assets/moment-5.webp" alt="Bride and guests smiling against golden lights"></a>
+          <a href="assets/moment-3.webp"><img loading="lazy" decoding="async" src="assets/moment-3.webp" alt="Four guests in pink and gold against a floral backdrop"></a>
+          <a href="assets/moment-7.webp"><img loading="lazy" decoding="async" src="assets/moment-7.webp" alt="Friends posing in front of a gold sequin backdrop"></a>
+          <a href="assets/moment-0.webp"><img loading="lazy" decoding="async" src="assets/moment-0.webp" alt="Guests posing with hands under their chins against golden lights"></a>
+          <a href="assets/moment-4.webp"><img loading="lazy" decoding="async" src="assets/moment-4.webp" alt="Three guests posing in the sunlight by the floral backdrop"></a>
+          <a href="assets/moment-2.webp"><img loading="lazy" decoding="async" src="assets/moment-2.webp" alt="Friends posing with sunglasses and bunny ears"></a>
+          <a href="assets/moment-8.webp"><img loading="lazy" decoding="async" src="assets/moment-8.webp" alt="Group wearing colorful hats and holding a photo prop"></a>
+          <a href="assets/moment-1.webp"><img loading="lazy" decoding="async" src="assets/moment-1.webp" alt="Group in red and white on the red carpet"></a>
+          <a href="assets/moment-6.webp"><img loading="lazy" decoding="async" src="assets/moment-6.webp" alt="Guests holding wedding signs and wearing party glasses"></a>
+        </div>
+        <div class="controls">
+          <button type="button" aria-label="Previous client photo">←</button>
+          <span aria-live="polite"></span>
+          <button type="button" aria-label="Next client photo">→</button>
+        </div>
+      </section>
       <section class="section gallery section-alt" id="events">
         <div class="section-header">
           <span class="section-label">Mirrorly on location</span>
@@ -432,8 +464,7 @@
           <button type="button" aria-label="Next gallery card">→</button>
         </div>
         <script>
-          (() => {
-            const rail = document.getElementById('slides');
+          document.querySelectorAll('#client-slides, #slides').forEach(rail => {
             const [prev, count, next] = rail.nextElementSibling.children;
             function update() {
               const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
@@ -452,7 +483,7 @@
             rail.addEventListener('scroll', update);
             window.addEventListener('resize', update);
             update();
-          })();
+          });
         </script>
         <div class="section-header">
           <span class="section-label">What you get</span>
